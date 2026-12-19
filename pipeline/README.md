@@ -32,7 +32,8 @@ Close and reopen the terminal afterwards so the new commands are found.
 ```bash
 git clone -b claude/practical-knuth-sup17d https://github.com/yogesh301992/youtube-agent-skill.git
 cd youtube-agent-skill/pipeline
-pip install -r requirements.txt
+python3 -m venv .venv          # a private Python for the pipeline
+.venv/bin/pip install -r requirements.txt
 ```
 
 In VS Code: Extensions → search **Claude Code** → Install → sign in.
@@ -42,9 +43,9 @@ gets the `/new-video`, `/record-video`, `/make-video`, `/upload-video` and `/pla
 ### 3. Check it
 
 ```bash
-python pipe.py check
+.venv/bin/python pipe.py check
 ```
-(On a Mac, use `python3` instead of `python` everywhere.)
+(On Windows the path is `.venv\Scripts\python`.)
 
 ### 4. Choose the voice
 

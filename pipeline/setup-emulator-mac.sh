@@ -14,7 +14,9 @@ echo no | avdmanager create avd -n pocket -k "$IMAGE" -d pixel_7 --force
 # a phone-sized screen with Google Play, enough storage for apps
 CFG="$HOME/.android/avd/pocket.avd/config.ini"
 { echo "hw.keyboard=yes"; echo "disk.dataPartition.size=8G"; } >> "$CFG"
-python3 -m pip install --user uiautomator2
+cd "$(dirname "$0")"
+[ -d .venv ] || python3 -m venv .venv
+.venv/bin/pip install -q -r requirements.txt
 cat <<MSG
 
 Done. Add these two lines to ~/.zshrc so the tools are always found:

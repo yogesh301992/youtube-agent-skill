@@ -12,3 +12,4 @@ videos/*/final.mp4
 videos/*/thumb_frame.png
 videos/*/thumbnail.png
 analytics/
+.venv/

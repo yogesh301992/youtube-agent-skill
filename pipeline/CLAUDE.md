@@ -58,6 +58,10 @@ Lengths: Shorts 80-130 words (30-50 s). Long videos 900-1300 words (6-9 minutes)
 
 ## Making a video
 
+On the owner's Mac, Python packages live in `.venv/`: run every command as `.venv/bin/python pipe.py ...`
+and `.venv/bin/python record.py ...` (and `.venv/bin/python ../skills/...` for the skill tools).
+In the examples below, `python` means that.
+
 ```bash
 python pipe.py check            # what is installed and what each video has
 python pipe.py lint <slug>      # hook score + title lint + word count
