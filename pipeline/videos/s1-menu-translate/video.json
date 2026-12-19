@@ -1,0 +1,51 @@
+{
+  "type": "short",
+  "title": "Your Camera Translates Any Menu Free",
+  "thumb_text": "NO APP NEEDED",
+  "hook_text": "STOP PAYING FOR THIS",
+  "description": "Google Lens is free and translates text right on your camera picture: menus, signs, labels, manuals.\n\n1. Open the Google app\n2. Tap the camera icon in the search bar\n3. Tap Translate and point at the text\n4. Tap Select all text to copy it\n\nNew free AI phone trick every day.\n\n#googlelens #aitricks #phonetips #shorts",
+  "tags": [
+    "google lens",
+    "translate menu",
+    "camera translate",
+    "free translator app",
+    "phone tricks",
+    "ai tricks",
+    "google lens translate"
+  ],
+  "publish_at": "",
+  "script": [
+    {
+      "say": "Stop paying for translator apps. The free one is already on your phone, and almost nobody uses it.",
+      "screen": "Big text: STOP PAYING FOR THIS"
+    },
+    {
+      "say": "Open the Google app and tap the camera icon in the search bar. That's Google Lens.",
+      "screen": "Screen: tap camera icon"
+    },
+    {
+      "say": "Now tap Translate at the bottom, and point it at the menu.",
+      "screen": "Screen: Translate tab, camera on a foreign-language menu"
+    },
+    {
+      "say": "Look. The words change right on the picture, into English. No typing.",
+      "screen": "Screen: hold steady 3 seconds on the translated menu"
+    },
+    {
+      "say": "It works on signs, food labels, instruction manuals, even homework in another language.",
+      "screen": "Screen: quick cut to a label"
+    },
+    {
+      "say": "Tap Select all text, and you can copy the translation and send it to anyone.",
+      "screen": "Screen: select all, Copy"
+    },
+    {
+      "say": "One free phone AI trick every day. Follow so you don't miss tomorrow's.",
+      "screen": "Screen: hold on result"
+    }
+  ],
+  "before_you_film": [
+    "Show a foreign-language menu on a laptop or TV: search 'French restaurant menu' on Google Images. Point your phone at that screen.",
+    "iPhone? The free Google app works the same way."
+  ]
+}

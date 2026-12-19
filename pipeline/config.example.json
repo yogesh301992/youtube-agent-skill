@@ -1,0 +1,8 @@
+{
+  "voice_mode": "own",
+  "elevenlabs_voice_id": "",
+  "elevenlabs_model": "",
+  "whisper_model": "base.en",
+  "caption_font": "Arial",
+  "trim_silence": true
+}

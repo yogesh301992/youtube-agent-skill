@@ -1,0 +1,47 @@
+{
+  "type": "short",
+  "title": "The AI Prompt That Gets Refunds",
+  "thumb_text": "COPY THIS",
+  "hook_text": "YOUR EMAIL IS MISSING THIS",
+  "description": "Copy this prompt into any free AI chat app:\n\nWrite a short, polite but firm complaint email to [company]. I bought [item] on [date] for [price]. The problem: [what went wrong]. My order number is [number]. I want a full refund to my original payment method within 7 days. Keep it under 120 words.\n\nThe key is the last part: say exactly what you want and by when.\n\n#chatgpt #aitricks #refund #shorts",
+  "tags": [
+    "refund email",
+    "complaint email",
+    "chatgpt prompt",
+    "ai email writer",
+    "gemini",
+    "claude ai",
+    "money saving tips"
+  ],
+  "publish_at": "",
+  "script": [
+    {
+      "say": "Stop writing refund emails that get ignored. The fix is one sentence most people never add.",
+      "screen": "Big text: YOUR EMAIL IS MISSING THIS"
+    },
+    {
+      "say": "Open any free AI chat app, like ChatGPT, Gemini or Claude, and paste this prompt.",
+      "screen": "Screen: open the app"
+    },
+    {
+      "say": "Fill in what you bought, when, the price, and what went wrong.",
+      "screen": "Screen: type into the prompt slowly"
+    },
+    {
+      "say": "Here's the sentence that matters: say exactly what you want, and by when. 'I want a full refund to my original payment method within seven days.'",
+      "screen": "Big text: WHAT + BY WHEN"
+    },
+    {
+      "say": "The AI writes it short, polite and firm, with your order number up front, so nobody has to ask.",
+      "screen": "Screen: scroll the email it wrote"
+    },
+    {
+      "say": "The full prompt is in the description. Copy it. Follow for one free AI trick every day.",
+      "screen": "Screen: hold on email"
+    }
+  ],
+  "before_you_film": [
+    "Type the prompt below into the chat app with made-up but believable details (a blender, 14 days old, stopped working).",
+    "Don't use a real company's name or a real order number on screen."
+  ]
+}

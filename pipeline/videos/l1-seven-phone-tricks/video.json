@@ -1,0 +1,71 @@
+{
+  "type": "long",
+  "title": "7 Free AI Phone Tricks That Save You Time Every Day",
+  "thumb_text": "STOP DOING THIS",
+  "hook_text": "STOP DOING THIS",
+  "description": "Seven free AI tricks on an ordinary phone, step by step. No paid apps.\n\nPrompts from the video (copy them):\n\nFridge dinners: What three dinners can I make with only what's in this photo? Keep each under 30 minutes.\n\nDocument summary: Summarize this in five bullet points, then list anything I need to do and any deadlines.\n\nVoice to to-do list: Turn that into a to-do list grouped by today, this week and later.\n\nChapters\n0:00 7 chores your phone does free\n0:10 1. Translate with your camera\n0:28 2. Copy text from paper\n0:47 3. Search anything on your screen\n1:10 4. Dinner from a fridge photo\n1:40 5. Summarize long documents\n2:08 6. Voice ramble to to-do list\n2:35 7. Identify anything\n2:50 Recap\n\n#aitricks #phonetips #chatgpt #googlelens",
+  "tags": [
+    "ai tricks",
+    "free ai tools",
+    "phone tips",
+    "google lens",
+    "circle to search",
+    "chatgpt tips",
+    "ai for beginners",
+    "productivity hacks",
+    "gemini",
+    "claude ai"
+  ],
+  "publish_at": "",
+  "script": [
+    {
+      "say": "Stop doing these seven chores by hand. Your phone does them free, and number four is the one nobody knows.",
+      "screen": "Fast montage: 1 second of each trick"
+    },
+    {
+      "say": "Everything here is free and works on an ordinary phone. I'll show exactly where to tap. Let's go.",
+      "screen": "Screen: home screen"
+    },
+    {
+      "say": "Number one: translate anything with your camera. Open the Google app, tap the camera icon, then Translate. Point it at a menu, a sign or a label, and the words change into English right on the picture. Tap Select all text to copy it.",
+      "screen": "Screen: reuse Short 1 footage"
+    },
+    {
+      "say": "Number two: stop retyping notes. Same camera, but tap Text instead. Take a picture of a page, tap Select all, then Copy, and paste it anywhere. On iPhone, the normal camera does this too: tap the small text icon.",
+      "screen": "Screen: reuse Short 2 footage"
+    },
+    {
+      "say": "Number three: search anything on your screen. On many newer Android phones, hold the home button or the bar at the bottom, then circle whatever you want to know about: a jacket in a video, a place in a photo. That's Circle to Search. On iPhone, take a screenshot, open it in the Google app's camera, and you get the same results.",
+      "screen": "Screen: circle a product in a photo"
+    },
+    {
+      "say": "Number four, the one nobody knows. Open a free AI chat app, tap the photo button, and take a picture of the inside of your fridge. Then type: 'What three dinners can I make with only what's in this photo? Keep each under thirty minutes.' It reads the food in the picture and gives you recipes. Ask a follow-up like 'no oven' or 'make it vegetarian', and it changes them.",
+      "screen": "Screen: fridge photo, then the recipes. Pause on the result 3 seconds"
+    },
+    {
+      "say": "Number five: read long documents in thirty seconds. A rental agreement, a school letter, a forty-page PDF. In the AI chat app, tap the attach button, add the file, and type: 'Summarize this in five bullet points, then list anything I need to do and any deadlines.' Always check anything important against the original, but this tells you where to look.",
+      "screen": "Screen: attach a PDF, show the summary"
+    },
+    {
+      "say": "Number six: turn a messy voice ramble into a to-do list. Tap the microphone in the AI chat app and just talk: everything on your mind, in any order. Then type: 'Turn that into a to-do list grouped by today, this week and later.' Copy it into your notes. This one is great on a busy morning.",
+      "screen": "Screen: voice input, then the neat list"
+    },
+    {
+      "say": "Number seven: identify anything. A plant, a bug, a strange part from the back of a drawer. Open Google Lens, point and tap the shutter, and it shows you what it is, with links to learn more.",
+      "screen": "Screen: point at a houseplant"
+    },
+    {
+      "say": "That's all seven. Every prompt I used is in the description, so you can copy them. If you only try one today, try number four tonight before dinner.",
+      "screen": "Screen: quick recap montage"
+    },
+    {
+      "say": "I post a new free AI trick every day. If this saved you some time, subscribe so tomorrow's finds you.",
+      "screen": "Screen: hold 3 seconds"
+    }
+  ],
+  "before_you_film": [
+    "Reuse your footage from Shorts 1 and 2 for tricks 1 and 2. That saves recording time.",
+    "For trick 5, use any harmless PDF: a product manual from a manufacturer's website. Never a document with your personal details.",
+    "For trick 3: if your phone has no Circle to Search, film only the screenshot method and drop the Android sentence."
+  ]
+}

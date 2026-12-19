@@ -1,0 +1,14 @@
+config.json
+client_secret.json
+token.json
+.env
+videos/*/clips/*
+!videos/*/clips/.gitkeep
+videos/*/voice_raw.*
+videos/*/voice.mp3
+videos/*/voice_tmp.mp3
+videos/*/captions.ass
+videos/*/final.mp4
+videos/*/thumb_frame.png
+videos/*/thumbnail.png
+analytics/
