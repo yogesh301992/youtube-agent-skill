@@ -37,7 +37,7 @@ pip install -r requirements.txt
 
 In VS Code: Extensions → search **Claude Code** → Install → sign in.
 Then **File → Open Folder → `youtube-agent-skill/pipeline`**. Claude reads `CLAUDE.md` there and
-gets the `/new-video`, `/make-video`, `/upload-video` and `/plan-week` commands.
+gets the `/new-video`, `/record-video`, `/make-video`, `/upload-video` and `/plan-week` commands.
 
 ### 3. Check it
 
@@ -101,11 +101,44 @@ For captions timed to the exact words (useful if you change words while recordin
 `pip install faster-whisper`. It downloads a speech model the first time. Without it, captions are
 spread across the voice by word length, which is close for a script read as written.
 
+## Automatic recording (no phone needed)
+
+`record.py` runs a virtual Android phone (the free Android emulator) on your Mac and taps through
+each trick by itself, screen-recording every shot into `clips/`. Taps show as dots, and the status
+bar reads 12:00 with full battery.
+
+One-time setup (10-20 minutes, about 3 GB download):
+```bash
+./setup-emulator-mac.sh
+emulator -avd pocket
+```
+In the virtual phone, **by hand, once**: sign in to Google Play, install the Google app and an AI
+chat app (ChatGPT, Gemini or Claude), sign in, and get past their welcome screens. Claude never
+types passwords.
+
+Then, for each video:
+```
+/record-video s1-menu-translate    Claude writes the tap steps, tests each one, then records
+/make-video s1-menu-translate
+```
+The virtual phone has no camera or microphone, so camera tricks use a photo from its gallery.
+Take those photos (a menu, your notes, your fridge) on your iPhone and AirDrop them into `assets/`.
+
+With `"voice_mode": "tts"` in config.json, nothing needs you except the photos and pressing
+Publish. That's the setup YouTube is most likely to reject for monetization as "inauthentic". The
+safer setup: record the voice yourself on your iPhone (Voice Memos, 5 minutes) and automate the rest.
+
+Apps change their buttons. When a recording fails, the screen is saved as `failed.png`, and
+`/record-video` fixes the steps.
+
 ## Files
 
 | file | what it is |
 |---|---|
-| `pipe.py` | the whole pipeline, one file, standard Python + ffmpeg |
+| `pipe.py` | voice, captions, build, thumbnail, upload: standard Python + ffmpeg |
+| `record.py` | drives the Android emulator and records the screen |
+| `setup-emulator-mac.sh` | one-time emulator install on a Mac |
+| `assets/` | your photos for camera tricks |
 | `CLAUDE.md` | Claude's instructions: rules, the video.json format, how to plan |
 | `.claude/commands/` | the four slash commands |
 | `videos/` | one folder per video; week 1's four are already written |

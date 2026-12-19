@@ -83,3 +83,42 @@ and 1 long video, building on what got the most views per impression. Write the 
 The goal is 1,000 subscribers plus 4,000 watch hours, or 10M Shorts views in 90 days (the YouTube
 Partner Program). The 500-subscriber tier is the realistic target for the first 45 days. Say plainly
 how the numbers are tracking; don't cheer.
+
+## Recording shots (Android emulator, no human needed)
+
+The owner has an iPhone, so recordings come from a virtual Android phone (the emulator, AVD
+`pocket`) driven by `record.py`. Shots go in `video.json` under `"shots"`. Each shot becomes one clip:
+
+```json
+"shots": [
+  {"name": "open-lens",
+   "setup": [{"key": "home"}, {"push": "assets/menu-french.jpg"}],
+   "steps": [
+     {"open": "com.google.android.googlequicksearchbox"},
+     {"tap": {"desc_contains": "camera"}},
+     {"tap": {"text": "Translate"}},
+     {"sleep": 2.5}
+   ],
+   "hold": 2}
+]
+```
+
+`setup` runs off camera to reach the starting screen. `steps` run on camera, with a pause after each.
+Step types: `open` (package name, add `"fresh": true` to restart the app), `tap` / `long_press` /
+`wait_for` (selector: `text`, `text_contains`, `desc`, `desc_contains`, `id`), `tap_at` ([x, y] as
+screen fractions, only when no selector works), `type`, `key` (back, home, enter, recent), `swipe`
+(up, down, left, right), `sleep` (seconds, to let a result be read), `push` (an image from assets/
+into the gallery). Any step takes `"pause"` and `tap`/`wait_for` take `"timeout"`.
+
+How to write shots. Never guess selectors:
+1. `python record.py prep`, then get the emulator to the starting screen.
+2. `python record.py inspect` (and `screenshot`, then look at the PNG) to see the real labels.
+3. Write one step at a time and check it with `python record.py try <slug> <shot>`.
+4. When every shot passes `try`, run `python record.py record <slug>`, look at one frame of each clip
+   (`ffmpeg -ss 2 -i clip.mp4 -frames:v 1 check.png`), then `python pipe.py make <slug>`.
+
+The emulator has no camera and no microphone. For camera tricks, use the gallery: Lens, and the
+AI chat apps, can open a photo from it. Use real photos the owner took (assets/). Make the `say`
+lines match what is actually shown ("pick a photo of the menu", not "point your camera"). Drop or
+rewrite any trick the emulator can't show honestly. If an app shows a login, a CAPTCHA, a payment
+screen or a permission prompt you didn't expect, stop and ask the owner. Never type passwords.
