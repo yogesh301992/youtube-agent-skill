@@ -12,6 +12,18 @@ You watch it and press Publish.
 /upload-video s4-…   uploads as private → you press Publish in Studio
 ```
 
+## Mac: one command does all of it
+
+Paste this into Terminal (Spotlight → "Terminal"). It installs everything, downloads this folder
+to `~/youtube-agent-skill`, sets up the virtual Android phone, and opens VS Code. It takes 20–40
+minutes the first time and is safe to run again.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yogesh301992/youtube-agent-skill/claude/practical-knuth-sup17d/pipeline/install-mac.sh | bash
+```
+
+The rest of this page is the same thing step by step, plus Windows.
+
 ## One-time setup (about 30 minutes)
 
 ### 1. Install the tools
