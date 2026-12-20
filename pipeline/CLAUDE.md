@@ -143,3 +143,32 @@ The owner records a whole week in one sitting (about 20 minutes):
 
 `pipe.py status` shows what every pending video has and still needs. List `assets` in every
 video.json that uses a photo, so intake and status can find them.
+
+## Client clip jobs (the Clipwerk service)
+
+Clients send a long video (podcast, webinar, talk). We deliver 30-60 second vertical clips with
+captions. `clips.py` does the mechanics. Choosing the moments is your job, and it's what clients pay for.
+
+```bash
+python clips.py new <job> <file-or-link>    # job name: client-episode, e.g. acme-ep12
+python clips.py transcribe <job> [en|de]    # needs faster-whisper, or the client's .srt as source.srt
+# you: read jobs/<job>/transcript.txt, write jobs/<job>/picks.json
+python clips.py render <job>                # out/NN-title.mp4 + out/posting.md
+python clips.py pack <job>                  # <job>-clips.zip to deliver
+```
+
+How to pick moments (use ../skills/yt-shorts/SKILL.md):
+- Each clip must make sense with no context: a claim, a story with an ending, a strong opinion, or
+  a concrete tip. Cut the run-up ("so, um, I think...") and end on the payoff line, not after it.
+- 30-60 seconds. Start on the first strong sentence. Never cut mid-sentence (render snaps to words).
+- `hook`: 2-5 words of big text for the first 2.5 seconds, in the clip's language.
+- `caption`: 1-2 lines of post text plus 3-5 relevant hashtags, in the clip's language.
+- `x`: where the speaker is in a wide video (0 = left, 0.5 = middle, 1 = right). Check with
+  `ffmpeg -ss <start> -i jobs/<job>/source.mp4 -frames:v 1 check.png` and look at it. Use
+  `"frame": "fit"` for slides or screen shares, where cropping would cut content.
+- Render one clip first (`render <job> 1`), look at a frame, then render the rest.
+
+Before delivering: check that captions match the speech, that no clip starts or ends mid-word, and
+that the speaker is in frame. Only use videos the client owns or has the rights to. Never use
+videos downloaded from other people's channels, except Creative Commons videos for portfolio demos,
+with credit in the posting text.

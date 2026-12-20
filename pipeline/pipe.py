@@ -241,14 +241,11 @@ def ass_escape(s):
     return s.replace("\\", "").replace("{", "(").replace("}", ")")
 
 
-def cmd_captions(name):
-    d = video_dir(name)
-    m, cfg = meta(d), config()
-    if not (d / "voice.mp3").exists():
-        die("run voice first")
-    W, H = SIZES[m["type"]]
-    short = m["type"] == "short"
-    font = cfg["caption_font"]
+def write_ass(path, words, W, H, font="Arial", hook=None, upper=None):
+    """Write burned-in captions: [(start, end, word)] -> an .ass file sized W x H.
+    Vertical video gets big upper-case captions, 3 words at a time; wide video, 5 in normal case."""
+    short = H > W
+    upper = short if upper is None else upper
     size, per, margin = (84, 3, 620) if short else (64, 5, 70)
     head = f"""[Script Info]
 ScriptType: v4.00+
@@ -264,9 +261,7 @@ Style: Hook,{font},{int(size * 1.25)},&H00FFFFFF,&H00FFFFFF,&H001A25E8,&H001A25E
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    words = words_timed(d, m, cfg)
     lines = []
-    hook = m.get("hook_text") or m.get("thumb_text")
     if hook:
         lines.append(f"Dialogue: 1,{ass_time(0)},{ass_time(2.5)},Hook,,0,0,0,,{ass_escape(hook.upper())}")
     i = 0
@@ -278,15 +273,24 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 chunk = chunk[:j + 1]
                 break
         text = ass_escape(" ".join(w[2] for w in chunk))
-        if short:
+        if upper:
             text = text.upper()
-        end = words[i + len(chunk)][0] if i + len(chunk) < len(words) else chunk[-1][1]
-        if i + len(chunk) >= len(words):
-            end = max(end, chunk[0][0] + 0.3)
+        end = words[i + len(chunk)][0] if i + len(chunk) < len(words) else max(chunk[-1][1], chunk[0][0] + 0.3)
         lines.append(f"Dialogue: 0,{ass_time(chunk[0][0])},{ass_time(end)},Cap,,0,0,0,,{text}")
         i += len(chunk)
-    (d / "captions.ass").write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
-    print(f"captions.ass: {len(lines)} lines")
+    Path(path).write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
+    return len(lines)
+
+
+def cmd_captions(name):
+    d = video_dir(name)
+    m, cfg = meta(d), config()
+    if not (d / "voice.mp3").exists():
+        die("run voice first")
+    W, H = SIZES[m["type"]]
+    n = write_ass(d / "captions.ass", words_timed(d, m, cfg), W, H, cfg["caption_font"],
+                  m.get("hook_text") or m.get("thumb_text"))
+    print(f"captions.ass: {n} lines")
 
 
 # ---------------------------------------------------------------- build

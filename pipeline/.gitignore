@@ -18,3 +18,4 @@ assets/*
 !assets/letter-sample.png
 plans/recording-sheet.html
 videos/*/clips/*.json
+jobs/
