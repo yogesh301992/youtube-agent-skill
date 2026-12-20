@@ -144,6 +144,17 @@ safer setup: record the voice yourself on your iPhone (Voice Memos, 5 minutes) a
 Apps change their buttons. When a recording fails, the screen is saved as `failed.png`, and
 `/record-video` fixes the steps.
 
+## The weekly routine (about 1 hour, once a week)
+
+```
+/plan-week          Claude reads last week's numbers and writes next week's videos + a recording sheet
+   you              AirDrop plans/recording-sheet.html to your iPhone, record one Voice Memo per video
+                    (rename each to its code: s4, s5 ...), take the photos it lists, AirDrop all of it back
+/make-week          files everything, records the screens, builds every video, sets one publish date a day
+   you              watch them at 2x, upload in Studio with those dates (about 10 minutes)
+```
+
+
 ## Files
 
 | file | what it is |

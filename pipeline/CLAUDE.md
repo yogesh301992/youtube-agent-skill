@@ -130,3 +130,16 @@ AI chat apps, can open a photo from it. Use real photos the owner took (assets/)
 lines match what is actually shown ("pick a photo of the menu", not "point your camera"). Drop or
 rewrite any trick the emulator can't show honestly. If an app shows a login, a CAPTCHA, a payment
 screen or a permission prompt you didn't expect, stop and ask the owner. Never type passwords.
+
+## The weekly batch
+
+The owner records a whole week in one sitting (about 20 minutes):
+1. `/plan-week` writes the week's video.json files and `python pipe.py sheet` makes
+   plans/recording-sheet.html (every script in big type, each headed by its code, e.g. s4).
+2. The owner records one Voice Memo per video, renamed to its code, takes the photos in `assets`,
+   and AirDrops everything to the Mac (it lands in ~/Downloads).
+3. `/make-week` runs `pipe.py intake` (files memos and photos into place), records, builds,
+   then `pipe.py schedule` sets one publish time a day.
+
+`pipe.py status` shows what every pending video has and still needs. List `assets` in every
+video.json that uses a photo, so intake and status can find them.

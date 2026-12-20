@@ -13,3 +13,8 @@ videos/*/thumb_frame.png
 videos/*/thumbnail.png
 analytics/
 .venv/
+assets/*
+!assets/README.md
+!assets/letter-sample.png
+plans/recording-sheet.html
+videos/*/clips/*.json

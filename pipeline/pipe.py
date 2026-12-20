@@ -10,6 +10,12 @@
     python pipe.py make   <video>        # voice + captions + build + thumb
     python pipe.py upload <video>        # upload to YouTube as PRIVATE (or scheduled)
 
+  Weekly batch:
+    python pipe.py sheet                 # plans/recording-sheet.html: all scripts to read in one sitting
+    python pipe.py intake ~/Downloads    # file AirDropped voice memos (s4.m4a ...) and photos into place
+    python pipe.py status                # what each video has and still needs
+    python pipe.py schedule [YYYY-MM-DD] [HH:MM]   # one video a day, saved as publish_at
+
 <video> is a folder name under videos/, e.g. s1-menu-translate.
 
 Each video folder holds:
@@ -472,15 +478,120 @@ def cmd_make(name):
     print(f"done: videos/{name}/final.mp4 - watch it before uploading")
 
 
+# ---------------------------------------------------------------- weekly batch
+def pending():
+    """Videos not uploaded yet, in folder-name order."""
+    return [p.name for p in sorted(VIDEOS.iterdir()) if (p / "video.json").exists() and not (p / "uploaded.json").exists()]
+
+
+def cmd_intake(folder):
+    """Move voice memos named after a video (s4.m4a, "s4 menu.m4a", s4-menu-translate.m4a) into place,
+    and photos named like an asset a video needs into assets/."""
+    src = Path(folder).expanduser()
+    if not src.is_dir():
+        die(f"{src} is not a folder")
+    slugs = pending()
+    wanted = {Path(a).name.lower(): a for v in slugs for a in meta(VIDEOS / v).get("assets", [])}
+    moved = 0
+    for f in sorted(src.iterdir()):
+        stem, ext = f.stem.lower().strip(), f.suffix.lower()
+        if ext in AUDIO_EXT:
+            key = re.split(r"[\s_]+", stem)[0]
+            hit = [v for v in slugs if v == stem or v == key or v.split("-")[0] == key.split("-")[0]]
+            if len(hit) == 1:
+                d = VIDEOS / hit[0]
+                for old in d.glob("voice_raw.*"):
+                    old.unlink()
+                shutil.copy2(f, d / ("voice_raw" + ext))
+                print(f"  voice  {f.name}  ->  videos/{hit[0]}/voice_raw{ext}")
+                moved += 1
+        elif f.name.lower() in wanted:
+            dst = ROOT / wanted[f.name.lower()]
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, dst)
+            print(f"  photo  {f.name}  ->  {wanted[f.name.lower()]}")
+            moved += 1
+    print(f"{moved} files copied (originals left where they were)")
+    cmd_status()
+
+
+def cmd_status(_=None):
+    """One line per pending video: what it has and what it still needs."""
+    print(f"  {'video':<30}{'voice':<7}{'photos':<9}{'clips':<7}{'final':<7}publish")
+    for v in pending():
+        d = VIDEOS / v
+        m = meta(d)
+        need = [a for a in m.get("assets", []) if not (ROOT / a).exists()]
+        voice = "yes" if find(d, "voice_raw", AUDIO_EXT) or (d / "voice.mp3").exists() else "-"
+        if config()["voice_mode"] == "tts":
+            voice = "tts"
+        photos = "ok" if not need else f"{len(need)} miss"
+        print(f"  {v:<30}{voice:<7}{photos:<9}{len(clips(d)) or '-'!s:<7}{'yes' if (d / 'final.mp4').exists() else '-':<7}"
+              f"{m.get('publish_at') or '-'}")
+        for a in need:
+            print(f"      missing {a}")
+
+
+def cmd_sheet(_=None):
+    """plans/recording-sheet.html: every pending script in big type, to read from a phone while recording."""
+    import html
+    vids = [v for v in pending() if not (VIDEOS / v / "final.mp4").exists()]
+    if not vids:
+        die("nothing to record: every pending video already has final.mp4")
+    parts = []
+    for v in vids:
+        m = meta(VIDEOS / v)
+        tag = v.split("-")[0]
+        lines = "".join(f"<p>{html.escape(b['say'])}</p>" for b in m["script"])
+        parts.append(f"<section><h2>{html.escape(tag)}</h2><div class=t>{html.escape(m['title'])}</div>"
+                     f"<div class=n>New voice memo. Rename it <b>{html.escape(tag)}</b></div>{lines}</section>")
+    page = f"""<!DOCTYPE html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Recording sheet</title>
+<style>body{{margin:0;font:22px/1.5 -apple-system,system-ui,sans-serif;background:#111;color:#f4f4f4}}
+section{{padding:28px 20px 60px;border-bottom:6px solid #e8251a}}h2{{font-size:56px;margin:0;color:#e8251a}}
+.t{{color:#aaa;font-size:17px;margin-bottom:10px}}.n{{background:#2a2a2a;padding:10px 14px;font-size:17px;margin-bottom:18px}}
+p{{margin:0 0 22px}}.top{{padding:20px;font-size:17px;color:#bbb}}</style></head><body>
+<div class=top>{len(vids)} videos. Read slowly. Stumbled? Pause, then repeat the sentence. One memo per video,
+renamed to the red code. When done: AirDrop all memos to the Mac.</div>{''.join(parts)}</body></html>"""
+    out = ROOT / "plans" / "recording-sheet.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(page, encoding="utf-8")
+    words = sum(len(script_text(meta(VIDEOS / v)).split()) for v in vids)
+    print(f"{out.relative_to(ROOT)}: {len(vids)} videos, {words} words, about {words / 150:.0f} min of reading")
+    print("AirDrop it to your iPhone and open it, or open it on the Mac.")
+
+
+def cmd_schedule(start=None, at="17:00"):
+    """Give each pending video a publish time: one per day from <start> (YYYY-MM-DD, default tomorrow)."""
+    import datetime as dt
+    day = dt.date.fromisoformat(start) if start else dt.date.today() + dt.timedelta(days=1)
+    hh, mm = (int(x) for x in at.split(":"))
+    tz = dt.datetime.now().astimezone().tzinfo
+    print(f"  {'date':<16}{'time':<7}{'type':<7}title")
+    for v in pending():
+        d = VIDEOS / v
+        m = meta(d)
+        when = dt.datetime(day.year, day.month, day.day, hh, mm, tzinfo=tz)
+        m["publish_at"] = when.isoformat()
+        (d / "video.json").write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"  {when:%a %d %b}      {when:%H:%M}  {m['type']:<7}{m['title']}")
+        day += dt.timedelta(days=1)
+    print("Saved in each video.json. In YouTube Studio: Upload -> Visibility -> Schedule, same date and time.")
+
+
 COMMANDS = {"check": cmd_check, "lint": cmd_lint, "voice": cmd_voice, "captions": cmd_captions,
-            "build": cmd_build, "thumb": cmd_thumb, "make": cmd_make, "upload": cmd_upload}
+            "build": cmd_build, "thumb": cmd_thumb, "make": cmd_make, "upload": cmd_upload,
+            "intake": cmd_intake, "status": cmd_status, "sheet": cmd_sheet, "schedule": cmd_schedule}
+NO_ARG = ("check", "status", "sheet")
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
         print(__doc__)
         sys.exit(1)
-    if sys.argv[1] == "check":
-        cmd_check()
+    if sys.argv[1] in NO_ARG:
+        COMMANDS[sys.argv[1]]()
+    elif sys.argv[1] == "schedule":
+        cmd_schedule(*sys.argv[2:4])
     elif len(sys.argv) < 3:
         die(f"usage: python pipe.py {sys.argv[1]} <video folder name>")
     else:
