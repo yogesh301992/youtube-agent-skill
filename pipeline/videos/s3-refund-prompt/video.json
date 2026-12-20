@@ -17,31 +17,36 @@
   "script": [
     {
       "say": "Stop writing refund emails that get ignored. The fix is one sentence most people never add.",
-      "screen": "Big text: YOUR EMAIL IS MISSING THIS"
+      "screen": "OPEN ON THE RESULT: the finished email in the chat app"
     },
     {
-      "say": "Open any free AI chat app, like ChatGPT, Gemini or Claude, and paste this prompt.",
-      "screen": "Screen: open the app"
+      "say": "Open any free AI chat app, like ChatGPT or Gemini, and paste the prompt from the description.",
+      "screen": "open the chat app, paste the prompt"
     },
     {
-      "say": "Fill in what you bought, when, the price, and what went wrong.",
-      "screen": "Screen: type into the prompt slowly"
+      "say": "Fill in what you bought, when, the price and what went wrong.",
+      "screen": "type the details slowly (made-up blender order)"
     },
     {
-      "say": "Here's the sentence that matters: say exactly what you want, and by when. 'I want a full refund to my original payment method within seven days.'",
-      "screen": "Big text: WHAT + BY WHEN"
+      "say": "Now the sentence that matters. Say exactly what you want, and by when. I want a full refund to my original payment method within seven days.",
+      "screen": "zoom on that sentence in the prompt"
     },
     {
-      "say": "The AI writes it short, polite and firm, with your order number up front, so nobody has to ask.",
-      "screen": "Screen: scroll the email it wrote"
+      "say": "It writes it short, polite and firm, with your order number at the top, so nobody has to ask for it.",
+      "screen": "scroll the email it wrote"
     },
     {
-      "say": "The full prompt is in the description. Copy it. Follow for one free AI trick every day.",
-      "screen": "Screen: hold on email"
+      "say": "My verdict: use it, but read it before you send it, and never let it add anything that isn't true.",
+      "screen": "hold on email"
+    },
+    {
+      "say": "The prompt is in the description. Follow for one free AI trick every day.",
+      "screen": "hold"
     }
   ],
   "before_you_film": [
     "Type the prompt below into the chat app with made-up but believable details (a blender, 14 days old, stopped working).",
     "Don't use a real company's name or a real order number on screen."
-  ]
+  ],
+  "assets": []
 }

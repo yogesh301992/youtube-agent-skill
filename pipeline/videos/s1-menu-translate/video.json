@@ -17,35 +17,38 @@
   "script": [
     {
       "say": "Stop paying for translator apps. The free one is already on your phone, and almost nobody uses it.",
-      "screen": "Big text: STOP PAYING FOR THIS"
+      "screen": "OPEN ON THE RESULT: the menu already translated into English"
     },
     {
-      "say": "Open the Google app and tap the camera icon in the search bar. That's Google Lens.",
-      "screen": "Screen: tap camera icon"
+      "say": "Here's the menu before. All French. Open the Google app and tap the camera icon in the search bar. That's Google Lens.",
+      "screen": "Google app, tap camera icon"
     },
     {
-      "say": "Now tap Translate at the bottom, and point it at the menu.",
-      "screen": "Screen: Translate tab, camera on a foreign-language menu"
+      "say": "Pick your photo of the menu, then tap Translate.",
+      "screen": "pick menu photo, tap Translate"
     },
     {
-      "say": "Look. The words change right on the picture, into English. No typing.",
-      "screen": "Screen: hold steady 3 seconds on the translated menu"
+      "say": "The English goes right on top of the picture, so you still know which price goes with which dish.",
+      "screen": "hold on the translated menu"
     },
     {
-      "say": "It works on signs, food labels, instruction manuals, even homework in another language.",
-      "screen": "Screen: quick cut to a label"
+      "say": "Tap Select all text, and you can copy it or send it to someone. On a real phone, you can also point the camera straight at the menu.",
+      "screen": "Select all text, Copy"
     },
     {
-      "say": "Tap Select all text, and you can copy the translation and send it to anyone.",
-      "screen": "Screen: select all, Copy"
+      "say": "My verdict: perfect for menus and signs. For anything that matters, like an allergy, ask a person.",
+      "screen": "back to the translated menu"
     },
     {
-      "say": "One free phone AI trick every day. Follow so you don't miss tomorrow's.",
-      "screen": "Screen: hold on result"
+      "say": "One free AI trick every day. Follow so you don't miss tomorrow's.",
+      "screen": "hold"
     }
   ],
   "before_you_film": [
     "Show a foreign-language menu on a laptop or TV: search 'French restaurant menu' on Google Images. Point your phone at that screen.",
     "iPhone? The free Google app works the same way."
+  ],
+  "assets": [
+    "assets/menu-french.jpg"
   ]
 }

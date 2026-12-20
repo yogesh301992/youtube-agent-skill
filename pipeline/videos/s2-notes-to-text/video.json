@@ -17,35 +17,34 @@
   "script": [
     {
       "say": "Stop retyping your notes. There's a button on your phone that does it in five seconds, and it's hidden.",
-      "screen": "Big text: STOP RETYPING"
+      "screen": "OPEN ON THE RESULT: the notes already pasted as typed text"
     },
     {
-      "say": "Here's a page of handwritten notes. Open the Google app, tap the camera icon, then tap Text.",
-      "screen": "Screen: notebook page, Lens, Text tab"
+      "say": "Here's a page of my handwriting. Open the Google app, tap the camera icon, then tap Text.",
+      "screen": "Google app, camera icon, Text tab"
     },
     {
-      "say": "Take the picture, then tap Select all.",
-      "screen": "Screen: shutter, Select all"
+      "say": "Pick the photo. Tap Select all, then Copy.",
+      "screen": "pick notes photo, Select all, Copy"
     },
     {
-      "say": "Tap Copy, and paste it into any notes app, email or message.",
-      "screen": "Screen: Copy, paste into Notes"
+      "say": "Now paste it into your notes, an email or a message. It's real text you can edit and search.",
+      "screen": "open a notes app, paste"
     },
     {
-      "say": "Every word is now typed text you can edit, search and send.",
-      "screen": "Screen: scroll the pasted text"
+      "say": "It isn't perfect. Messy words can come out wrong, so read it once before you send it.",
+      "screen": "scroll the pasted text slowly"
     },
     {
-      "say": "On iPhone, just point the normal camera at the page and tap the little text icon in the corner.",
-      "screen": "Screen: optional, skip if you don't have an iPhone"
-    },
-    {
-      "say": "Follow for a new free AI trick every day.",
-      "screen": "Screen: hold on result"
+      "say": "My verdict: worth it for shopping lists, recipes and class notes. Follow for a new trick every day.",
+      "screen": "hold"
     }
   ],
   "before_you_film": [
     "Write 5–6 lines on paper in your own handwriting, in neat-ish capitals. A shopping list works.",
     "If Lens misreads a word, keep it in the video and say 'fix the odd word and you're done'. Honest is better."
+  ],
+  "assets": [
+    "assets/notes-handwritten.jpg"
   ]
 }

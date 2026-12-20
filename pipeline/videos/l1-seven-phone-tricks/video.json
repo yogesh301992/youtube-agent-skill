@@ -3,7 +3,7 @@
   "title": "7 Free AI Phone Tricks That Save You Time Every Day",
   "thumb_text": "STOP DOING THIS",
   "hook_text": "STOP DOING THIS",
-  "description": "Seven free AI tricks on an ordinary phone, step by step. No paid apps.\n\nPrompts from the video (copy them):\n\nFridge dinners: What three dinners can I make with only what's in this photo? Keep each under 30 minutes.\n\nDocument summary: Summarize this in five bullet points, then list anything I need to do and any deadlines.\n\nVoice to to-do list: Turn that into a to-do list grouped by today, this week and later.\n\nChapters\n0:00 7 chores your phone does free\n0:10 1. Translate with your camera\n0:28 2. Copy text from paper\n0:47 3. Search anything on your screen\n1:10 4. Dinner from a fridge photo\n1:40 5. Summarize long documents\n2:08 6. Voice ramble to to-do list\n2:35 7. Identify anything\n2:50 Recap\n\n#aitricks #phonetips #chatgpt #googlelens",
+  "description": "Seven free AI tricks on an ordinary phone, step by step, with where each one goes wrong. No paid apps.\n\nPrompts from the video (copy them):\n\nFridge dinners: What three dinners can I make with only what's in this photo? Keep each under 30 minutes.\n\nConfusing letter: Explain this letter in simple words. What do I need to do, and by when?\n\nLong document: Summarize this in five bullet points, then list anything I need to do and any deadlines.\n\nHard message: Make this short, polite and friendly.\n\nChapters\n0:00 7 chores your phone does free\n0:21 1. Translate a menu or sign\n1:16 2. Copy text from paper\n1:58 3. Identify anything\n2:44 4. Dinner from a fridge photo\n3:40 5. Understand a confusing letter\n4:30 6. Summarize a long document\n5:16 7. Write the message you've been avoiding\n6:00 Recap\n\n#aitricks #phonetips #chatgpt #googlelens",
   "tags": [
     "ai tricks",
     "free ai tools",
@@ -20,52 +20,88 @@
   "script": [
     {
       "say": "Stop doing these seven chores by hand. Your phone does them free, and number four is the one nobody knows.",
-      "screen": "Fast montage: 1 second of each trick"
+      "screen": "Fast montage: 1 second of each finished result"
     },
     {
-      "say": "Everything here is free and works on an ordinary phone. I'll show exactly where to tap. Let's go.",
-      "screen": "Screen: home screen"
+      "say": "Everything in this video is free, and I'll show you exactly where to tap. I'll also tell you where each one goes wrong, because they all do sometimes. Let's start with the easiest.",
+      "screen": "home screen"
     },
     {
-      "say": "Number one: translate anything with your camera. Open the Google app, tap the camera icon, then Translate. Point it at a menu, a sign or a label, and the words change into English right on the picture. Tap Select all text to copy it.",
-      "screen": "Screen: reuse Short 1 footage"
+      "say": "Number one: read any menu or sign in another language. Open the Google app and tap the camera icon in the search bar. That opens Google Lens. On a real phone you can point the camera straight at the menu. Here I'll pick a photo I took earlier. Tap Translate at the bottom. The French is replaced with English right on the picture, in the same place on the page, so you can still see which price goes with which dish.",
+      "screen": "Lens, menu photo, Translate"
     },
     {
-      "say": "Number two: stop retyping notes. Same camera, but tap Text instead. Take a picture of a page, tap Select all, then Copy, and paste it anywhere. On iPhone, the normal camera does this too: tap the small text icon.",
-      "screen": "Screen: reuse Short 2 footage"
+      "say": "Tap Select all text and you can copy the translation, or have it read out loud. Where it goes wrong: handwritten specials on a chalkboard, and very fancy fonts. And for anything that matters, like an allergy, ask a person. My verdict: worth it every single time you travel. It's the one I'd show my parents first.",
+      "screen": "Select all text, Listen"
     },
     {
-      "say": "Number three: search anything on your screen. On many newer Android phones, hold the home button or the bar at the bottom, then circle whatever you want to know about: a jacket in a video, a place in a photo. That's Circle to Search. On iPhone, take a screenshot, open it in the Google app's camera, and you get the same results.",
-      "screen": "Screen: circle a product in a photo"
+      "say": "Number two: stop retyping notes. Same Lens screen, but tap Text instead of Translate. Pick a photo of a page: a recipe, a school notice, or your own notes. Tap Select all, then Copy. Now open any notes app, hold down, and tap Paste. Every word is now real, typed text. You can edit it, search it, or send it in a message.",
+      "screen": "Lens Text, notes photo, Select all, Copy, paste into Notes"
     },
     {
-      "say": "Number four, the one nobody knows. Open a free AI chat app, tap the photo button, and take a picture of the inside of your fridge. Then type: 'What three dinners can I make with only what's in this photo? Keep each under thirty minutes.' It reads the food in the picture and gives you recipes. Ask a follow-up like 'no oven' or 'make it vegetarian', and it changes them.",
-      "screen": "Screen: fridge photo, then the recipes. Pause on the result 3 seconds"
+      "say": "Neat writing comes out nearly perfect. Messy joined-up writing, less so, so read it through once and fix the odd word by hand. My verdict: worth it for anything over a few lines. Retyping a full page takes minutes. This takes seconds.",
+      "screen": "scroll the pasted text"
     },
     {
-      "say": "Number five: read long documents in thirty seconds. A rental agreement, a school letter, a forty-page PDF. In the AI chat app, tap the attach button, add the file, and type: 'Summarize this in five bullet points, then list anything I need to do and any deadlines.' Always check anything important against the original, but this tells you where to look.",
-      "screen": "Screen: attach a PDF, show the summary"
+      "say": "Number three: find out what anything is. A plant in your garden, a bug on the wall, a strange part from the back of a drawer. In Lens, pick your photo, or point the camera at it. You get matching pictures and the most likely name, with links to read more. Tap a result and check it really matches: the leaves, the colour, the shape.",
+      "screen": "Lens search, plant photo, tap a result"
     },
     {
-      "say": "Number six: turn a messy voice ramble into a to-do list. Tap the microphone in the AI chat app and just talk: everything on your mind, in any order. Then type: 'Turn that into a to-do list grouped by today, this week and later.' Copy it into your notes. This one is great on a busy morning.",
-      "screen": "Screen: voice input, then the neat list"
+      "say": "Where it goes wrong: plants that look alike, and anything that's partly hidden. And never use it to decide whether a mushroom or a berry is safe to eat. My verdict: great for curiosity and for finding a replacement part. Not for anything where a wrong answer could hurt you.",
+      "screen": "scroll results"
     },
     {
-      "say": "Number seven: identify anything. A plant, a bug, a strange part from the back of a drawer. Open Google Lens, point and tap the shutter, and it shows you what it is, with links to learn more.",
-      "screen": "Screen: point at a houseplant"
+      "say": "Number four, the one nobody knows. Open a free AI chat app. I'm using ChatGPT, but Gemini and Claude work the same way. Tap the plus or photo button, and add a picture of the inside of your fridge. Then type: What three dinners can I make with only what's in this photo? Keep each under thirty minutes.",
+      "screen": "chat app, add fridge photo, type the prompt"
     },
     {
-      "say": "That's all seven. Every prompt I used is in the description, so you can copy them. If you only try one today, try number four tonight before dinner.",
-      "screen": "Screen: quick recap montage"
+      "say": "It looks at the food in the picture and gives you three ideas, with steps. Check what it thinks it saw, because it can mistake one thing for another, like a jar of sauce for jam. Then ask a follow-up: no oven, or make it vegetarian, or I also have rice. It changes the recipes straight away. This is where AI beats a recipe website: it starts from what you actually have. My verdict: worth it on any night you'd otherwise order takeaway.",
+      "screen": "scroll the recipes, type a follow-up"
     },
     {
-      "say": "I post a new free AI trick every day. If this saved you some time, subscribe so tomorrow's finds you.",
-      "screen": "Screen: hold 3 seconds"
+      "say": "Number five: understand a confusing letter. A bill, a bank letter, a notice from your landlord. In the chat app, add a photo of the letter. Before you do, cover or crop out your account numbers and anything private. Then type: Explain this letter in simple words. What do I need to do, and by when?",
+      "screen": "chat app, add the SAMPLE letter photo, type the prompt"
+    },
+    {
+      "say": "You get a plain summary, then a list of actions and dates. Look for the due date and the amount in its answer, then check them against the letter itself, because AI can misread a number. If it's legal or medical, use the summary to know what to ask, not as the final answer. My verdict: worth it for anything you'd normally read three times and still not understand.",
+      "screen": "scroll the answer"
+    },
+    {
+      "say": "Number six: read a long document in thirty seconds. A forty-page manual, a rental agreement, a school policy. In the chat app, tap attach, add the PDF, and type: Summarize this in five bullet points, then list anything I need to do and any deadlines. You get the short version first, and the to-do list underneath.",
+      "screen": "chat app, attach manual PDF, type the prompt"
+    },
+    {
+      "say": "Then ask it questions, like: what does it say about the warranty, or how do I reset it. Where it goes wrong: it can miss things, and very long files sometimes get cut short. So use it to find the important parts, then read those parts yourself. My verdict: worth it for anything you'd otherwise never read at all.",
+      "screen": "type a follow-up question, scroll"
+    },
+    {
+      "say": "Number seven: write the message you've been putting off. A polite no to a friend, a note to a neighbour, or a message in a language you don't speak. In the chat app, type what you want to say in your own words, however messy. Then add: make this short, polite and friendly. Or: translate this into Spanish and keep it casual.",
+      "screen": "chat app, type a messy draft, add the instruction"
+    },
+    {
+      "say": "You get a clean version in seconds. Read it out loud before you send it. If it doesn't sound like you, ask it to sound more like you, and less formal. My verdict: worth it for every message you've been avoiding. Just never send something you haven't read.",
+      "screen": "scroll the result, type a follow-up"
+    },
+    {
+      "say": "That's all seven. If you only try one tonight, try number four before dinner. Every prompt I used is in the description, so you can copy them. Each one goes wrong sometimes, so check the important parts, but together they save real time every week.",
+      "screen": "quick recap montage"
+    },
+    {
+      "say": "I post one free AI trick every day, shown step by step on an ordinary phone. Subscribe, and tomorrow's will find you.",
+      "screen": "hold 3 seconds"
     }
   ],
   "before_you_film": [
     "Reuse your footage from Shorts 1 and 2 for tricks 1 and 2. That saves recording time.",
     "For trick 5, use any harmless PDF: a product manual from a manufacturer's website. Never a document with your personal details.",
     "For trick 3: if your phone has no Circle to Search, film only the screenshot method and drop the Android sentence."
+  ],
+  "assets": [
+    "assets/menu-french.jpg",
+    "assets/notes-handwritten.jpg",
+    "assets/plant.jpg",
+    "assets/fridge.jpg",
+    "assets/letter-sample.png",
+    "assets/manual.pdf"
   ]
 }
