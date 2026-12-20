@@ -104,20 +104,26 @@ say "7/7 Checking everything"
 .venv/bin/python pipe.py check
 
 IP=$(hostname -I 2>/dev/null | awk '{print $1}')
+ME="${USER:-$(whoami)}"
 cat <<DONE
 
 Installed. From your Mac:
 
   1. Work in VS Code on the server: install the "Remote - SSH" extension, connect to
-     $USER@${IP:-your-server}, open the folder $DIR/pipeline.
+     $ME@${IP:-your-server}, open the folder $DIR/pipeline.
      Claude Code works the same there (install it in the remote window if VS Code asks).
 
+DONE
+if [ "$EMU" = yes ]; then cat <<DONE
   2. See the virtual phone, for the one-time sign-ins (Google Play, the Google app, ChatGPT):
        On the server:  pocket-phone
        On the Mac:     brew install scrcpy android-platform-tools && adb kill-server
-                       ssh -CN -L5037:localhost:5037 -L27183:localhost:27183 $USER@${IP:-your-server} &
+                       ssh -CN -L5037:localhost:5037 -L27183:localhost:27183 $ME@${IP:-your-server} &
                        scrcpy --force-adb-forward
      A window with the phone opens on your Mac. Sign in, install the apps, then close it.
+DONE
+fi
+cat <<DONE
 
   3. Photos and voice memos: AirDrop them to the Mac, then drag them into the "inbox" folder
      in VS Code's file list ($HOME/inbox), and run  /make-week ~/inbox

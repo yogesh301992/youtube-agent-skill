@@ -24,6 +24,24 @@ curl -fsSL https://raw.githubusercontent.com/yogesh301992/youtube-agent-skill/cl
 
 The rest of this page is the same thing step by step, plus Windows.
 
+## Linux server: one command
+
+On an Ubuntu or Debian server (x86_64):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yogesh301992/youtube-agent-skill/claude/practical-knuth-sup17d/pipeline/install-linux.sh | bash
+```
+
+It installs the pipeline into `~/youtube-agent-skill` and, if the server has KVM (`ls /dev/kvm`),
+an Android emulator that runs with no window. Work on it from your Mac with VS Code's **Remote -
+SSH** extension, so Claude Code runs on the server. Use `pocket-phone` to start the virtual phone
+and `pocket-stop` to stop it. To see the phone once for the sign-ins, use scrcpy over SSH (the
+installer prints the exact commands). Drag AirDropped memos and photos into `~/inbox` in VS Code,
+then run `/make-week ~/inbox`.
+
+No KVM (most cloud VMs): everything except recording works on the server, and the recording runs
+on the Mac.
+
 ## One-time setup (about 30 minutes)
 
 ### 1. Install the tools
