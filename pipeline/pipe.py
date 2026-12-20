@@ -441,7 +441,14 @@ def cmd_upload(name):
     if not creds or not creds.valid:
         if not (ROOT / "client_secret.json").exists():
             die("put client_secret.json in pipeline/ (README, step 5)")
-        creds = InstalledAppFlow.from_client_secrets_file(str(ROOT / "client_secret.json"), scopes).run_local_server(port=0)
+        flow = InstalledAppFlow.from_client_secrets_file(str(ROOT / "client_secret.json"), scopes)
+        if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
+            # server with no screen: open the printed link on your own computer. VS Code Remote-SSH
+            # forwards port 8765 automatically; otherwise: ssh -L 8765:localhost:8765 <server>
+            print("Open the link below in your browser to sign in to YouTube:")
+            creds = flow.run_local_server(port=8765, open_browser=False)
+        else:
+            creds = flow.run_local_server(port=0)
     tok.write_text(creds.to_json(), encoding="utf-8")
     yt = build("youtube", "v3", credentials=creds)
     status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
