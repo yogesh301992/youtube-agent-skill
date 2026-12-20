@@ -21,6 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 VIDEOS = ROOT / "videos"
 PAUSE = 0.9  # seconds between steps, so viewers can follow each tap
+REC_LAG = 0.35  # seconds between starting screenrecord and its first frame (tune if zooms land early/late)
+TAPLOG = None  # while recording: {"t0": start time, "taps": [...]}, used for automatic zoom
 
 
 def die(msg):
@@ -130,6 +132,19 @@ def push_media(local):
     time.sleep(1.5)
 
 
+def log_tap(box, W, H):
+    """Remember where and when a tap happened, as screen fractions, for the zoom in pipe.py."""
+    if TAPLOG is not None:
+        l, t, r, b = box
+        TAPLOG["taps"].append({"t": round(time.time() - TAPLOG["t0"], 2),
+                               "box": [round(l / W, 4), round(t / H, 4), round(r / W, 4), round(b / H, 4)]})
+
+
+def bounds(el):
+    b = el.info.get("bounds") or {}
+    return b.get("left", 0), b.get("top", 0), b.get("right", 0), b.get("bottom", 0)
+
+
 def run_steps(d, steps, pace=PAUSE):
     W, H = d.window_size()
     for i, s in enumerate(steps, 1):
@@ -144,11 +159,18 @@ def run_steps(d, steps, pace=PAUSE):
             if not el.wait(timeout=s.get("timeout", 10)):
                 d.screenshot(str(ROOT / "failed.png"))
                 die(f"step {i}: could not find {v} (screen saved to failed.png; run inspect)")
+            if s.get("zoom", True):
+                log_tap(bounds(el), W, H)
             el.click()
         elif k == "tap_at":        # {"tap_at": [0.5, 0.9]}  fractions of the screen
+            if s.get("zoom", True):
+                log_tap((v[0] * W - 60, v[1] * H - 60, v[0] * W + 60, v[1] * H + 60), W, H)
             d.click(int(v[0] * W), int(v[1] * H))
         elif k == "long_press":    # {"long_press": {"text": "..."}}
-            find(d, v).long_click(duration=1.0)
+            el = find(d, v)
+            if s.get("zoom", True):
+                log_tap(bounds(el), W, H)
+            el.long_click(duration=1.0)
         elif k == "wait_for":      # {"wait_for": {"text_contains": "Translate"}, "timeout": 15}
             if not find(d, v).wait(timeout=s.get("timeout", 15)):
                 d.screenshot(str(ROOT / "failed.png"))
@@ -203,6 +225,7 @@ def cmd_try(name, which):
 
 
 def cmd_record(name, which=None):
+    global TAPLOG
     d = device()
     cmd_prep()
     out = VIDEOS / name / "clips"
@@ -215,11 +238,13 @@ def cmd_record(name, which=None):
         remote = "/sdcard/pocket_shot.mp4"
         adb("shell", "rm", "-f", remote, check=False)
         rec = subprocess.Popen(["adb", "shell", "screenrecord", "--bit-rate", "8000000", remote])
+        TAPLOG = {"t0": time.time() + REC_LAG, "taps": []}
         time.sleep(1.2)  # screenrecord needs a moment before the first frame
         try:
             run_steps(d, s["steps"])
             time.sleep(s.get("hold", 1.5))
         finally:
+            taps, TAPLOG = TAPLOG["taps"], None
             adb("shell", "pkill", "-INT", "screenrecord", check=False)
             try:
                 rec.wait(timeout=10)
@@ -228,7 +253,8 @@ def cmd_record(name, which=None):
             time.sleep(1.5)  # let the file finish writing
         dst = out / f"{i:02d}-{nm}.mp4"
         adb("pull", remote, str(dst))
-        print(f"  saved {dst.relative_to(ROOT)}")
+        dst.with_suffix(".json").write_text(json.dumps({"taps": taps}, indent=1), encoding="utf-8")
+        print(f"  saved {dst.relative_to(ROOT)} ({len(taps)} taps logged for zoom)")
     print("done. Watch the clips, then: python pipe.py make " + name)
 
 

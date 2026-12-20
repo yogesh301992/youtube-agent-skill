@@ -114,6 +114,10 @@ screen fractions, only when no selector works), `type`, `key` (back, home, enter
 (up, down, left, right), `sleep` (seconds, to let a result be read), `push` (an image from assets/
 into the gallery). Any step takes `"pause"` and `tap`/`wait_for` take `"timeout"`.
 
+Every `tap`, `tap_at` and `long_press` is logged, and the build zooms in on it (1.6x) with a red box
+around the button. Add `"zoom": false` to a step to skip it (for example a tap on a big full-screen
+area), or set `"zoom": false` / `"zoom_amount": 0.4` at the top of video.json for the whole video.
+
 How to write shots. Never guess selectors:
 1. `python record.py prep`, then get the emulator to the starting screen.
 2. `python record.py inspect` (and `screenshot`, then look at the PNG) to see the real labels.

@@ -284,6 +284,42 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 # ---------------------------------------------------------------- build
+def zoom_filter(clip, m):
+    """Zoom in on each logged tap and box the tapped button, from the clip's .json sidecar (record.py)."""
+    side = clip.with_suffix(".json")
+    if m.get("zoom") is False or not side.exists():
+        return ""
+    taps = json.loads(side.read_text(encoding="utf-8")).get("taps", [])
+    if not taps:
+        return ""
+    out = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+               "-of", "csv=p=0", str(clip)]).strip().split(",")
+    cw, ch = int(out[0]) // 2 * 2, int(out[1]) // 2 * 2
+    Z = m.get("zoom_amount", 0.6)  # 0.6 = 1.6x at the peak
+    boxes, bumps, cxs, cys = [], [], [], []
+    for tp in taps:
+        T = tp["t"]
+        l, t, r, b = tp["box"]
+        pad = 0.01
+        boxes.append(f"drawbox=x={(l - pad) * cw:.0f}:y={(t - pad) * ch:.0f}:w={(r - l + 2 * pad) * cw:.0f}:"
+                     f"h={(b - t + 2 * pad) * ch:.0f}:color=0xE8251A@0.95:t=8:enable='between(t,{T - 0.15:.2f},{T + 1.2:.2f})'")
+        # ramps in over 0.35 s before the tap, holds, ramps out by 1.8 s after it
+        bumps.append(f"max(0,min(1,min((it-{T - 0.55:.2f})/0.35,({T + 1.8:.2f}-it)/0.4)))")
+        cxs.append((l + r) / 2)
+        cys.append((t + b) / 2)
+    def nest(fn, xs):
+        return xs[0] if len(xs) == 1 else f"{fn}({xs[0]},{nest(fn, xs[1:])})"
+    def pick(vals):  # the centre of whichever tap is zooming now
+        e = "0.5"
+        for bump, v in reversed(list(zip(bumps, vals))):
+            e = f"if(gt({bump},0),{v:.4f},{e})"
+        return e
+    z = f"1+{Z}*{nest('max', bumps)}"
+    x = f"max(0,min(iw-iw/zoom,{pick(cxs)}*iw-iw/zoom/2))"
+    y = f"max(0,min(ih-ih/zoom,{pick(cys)}*ih-ih/zoom/2))"
+    return ",".join(boxes) + f",zoompan=z='{z}':x='{x}':y='{y}':d=1:s={cw}x{ch}:fps=30,"
+
+
 def cmd_build(name):
     d = video_dir(name)
     m = meta(d)
@@ -302,7 +338,7 @@ def cmd_build(name):
             inputs += ["-i", str(c)]
             # sharp clip fitted in the frame, over a blurred fill of itself (no black bars)
             parts.append(
-                f"[{i}:v]fps=30,setsar=1,setpts=(PTS-STARTPTS)*{factor:.4f},split[a{i}][b{i}];"
+                f"[{i}:v]fps=30,{zoom_filter(c, m)}setsar=1,setpts=(PTS-STARTPTS)*{factor:.4f},split[a{i}][b{i}];"
                 f"[a{i}]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,"
                 f"eq=brightness=-0.15[bg{i}];"
                 f"[b{i}]scale={W}:{H}:force_original_aspect_ratio=decrease[fg{i}];"
